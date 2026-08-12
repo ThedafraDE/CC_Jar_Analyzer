@@ -23,7 +23,8 @@ async def analyze_jar(file: UploadFile, focus: str = Form(None)):
         raise HTTPException(status_code=400, detail="No file uploaded or filename is missing!")
     if not file.filename.endswith('.jar'):
         raise HTTPException(status_code=400, detail="File is not a .jar file!")
-    print("Focus: "+ focus)
+    print(f"File: {file.filename}")
+    print(f"Focus: {focus}")
     try:
         file_bytes = await file.read()
         zip_buffer = io.BytesIO(file_bytes)
