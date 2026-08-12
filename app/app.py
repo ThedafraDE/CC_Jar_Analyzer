@@ -44,4 +44,4 @@ async def analyze_jar(file: UploadFile):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Err: {str(e)}")
 
-@app.mount("/", StaticFiles(directory="src", html=True), name="src")
+app.mount("/", StaticFiles(directory="src", html=True), name="src")
