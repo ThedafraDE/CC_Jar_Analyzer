@@ -1,4 +1,4 @@
-from fastapi import FastAPI, UploadFile, HTTPException
+from fastapi import FastAPI, UploadFile, HTTPException, Form
 from fastapi.responses import PlainTextResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 import zipfile
@@ -18,7 +18,9 @@ INDEX_FILE_PATH = "./src/index.html"
 #    return FileResponse(INDEX_FILE_PATH)
 
 @app.post("/analyze", response_class=PlainTextResponse)
-async def analyze_jar(file: UploadFile):
+async def analyze_jar(file: UploadFile, focus: str = Form(None)):
+    if not file.filename:
+        raise HTTPException(status_code=400, detail="No file uploaded or filename is missing!")
     if not file.filename.endswith('.jar'):
         raise HTTPException(status_code=400, detail="File is not a .jar file!")
     
@@ -31,7 +33,7 @@ async def analyze_jar(file: UploadFile):
             
         filtered_paths = []
         for path in all_files:
-            if not path.endswith('.class'):
+            if not path.endswith('.class') and not path.endswith('/') and focus and path.startswith(focus):
                 filtered_paths.append(path)
                 
         if not filtered_paths:

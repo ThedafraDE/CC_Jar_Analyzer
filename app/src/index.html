@@ -13,12 +13,19 @@
     <div class="box">
         <form id="upload_form">
             <input type="file" id="file_input" accept=".jar" required><br>
+            <input type="text" id="focus_input" list="focus_options" placeholder="Optional: Only look at specific path">
+    
+            <datalist id="focus_options">
+                <option value="org/apache">
+                <option value="com/example">
+                <option value="src/main/resources">
+            </datalist>
             <button type="submit">Analyze</button>
         </form>
     </div>
     <div id="result">
         <h3>Result:</h3>
-        <pre id="output"></pre>
+        <pre id="output">dummy</pre>
     </div>
 </body>
 <script src="script/main.js"></script>
