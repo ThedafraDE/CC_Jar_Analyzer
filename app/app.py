@@ -1,6 +1,6 @@
 from fastapi import FastAPI, UploadFile, HTTPException
 from fastapi.responses import PlainTextResponse, FileResponse
-from fastapi.staticFiles import StaticFiles
+from fastapi.staticfiles import StaticFiles
 import zipfile
 import io
 import os
