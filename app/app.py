@@ -1,5 +1,6 @@
 from fastapi import FastAPI, UploadFile, HTTPException
 from fastapi.responses import PlainTextResponse, FileResponse
+from fastapi.staticFiles import StaticFiles
 import zipfile
 import io
 import os
@@ -7,12 +8,14 @@ import os
 app = FastAPI(title="JAR Structure Analyzer")
 INDEX_FILE_PATH = "./src/index.html"
 
-@app.get("/")
-def read_root():
-    if not os.path.exists(INDEX_FILE_PATH):
-        raise HTTPException(status_code=404)
-    # Liefert die echte HTML-Datei aus
-    return FileResponse(INDEX_FILE_PATH)
+
+
+#@app.get("/")
+#def read_root():
+#    if not os.path.exists(INDEX_FILE_PATH):
+#        raise HTTPException(status_code=404)
+#    # Liefert die echte HTML-Datei aus
+#    return FileResponse(INDEX_FILE_PATH)
 
 @app.post("/analyze", response_class=PlainTextResponse)
 async def analyze_jar(file: UploadFile):
@@ -40,3 +43,5 @@ async def analyze_jar(file: UploadFile):
         raise HTTPException(status_code=400, detail="Invalid/damaged JAR-Archive.")
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Err: {str(e)}")
+
+@app.mount("/", StaticFiles(directory="src", html=True), name="src")
