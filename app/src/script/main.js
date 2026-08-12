@@ -1,7 +1,7 @@
 "use strict";
 
 const Elements = {
-    input: document.querySelector('#input'),
+    input: document.querySelector('#file_input'),
     output: document.querySelector('#output'),
     form: document.querySelector('#upload_form')
 }
