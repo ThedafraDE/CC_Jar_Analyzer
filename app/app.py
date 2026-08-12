@@ -1,13 +1,18 @@
 from fastapi import FastAPI, UploadFile, HTTPException
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import PlainTextResponse, FileResponse
 import zipfile
 import io
+import os
 
 app = FastAPI(title="JAR Structure Analyzer")
+INDEX_FILE_PATH = "./src/index.html"
 
 @app.get("/")
 def read_root():
-    return {"status": "Service active. Send .jar via POST to /analyze"}
+    if not os.path.exists(INDEX_FILE_PATH):
+        raise HTTPException(status_code=404)
+    # Liefert die echte HTML-Datei aus
+    return FileResponse(INDEX_FILE_PATH)
 
 @app.post("/analyze", response_class=PlainTextResponse)
 async def analyze_jar(file: UploadFile):
