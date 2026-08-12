@@ -1,0 +1,34 @@
+body{
+    background: #062f40;
+    background-image: linear-gradient(to bottom, rgb(4, 54, 56), rgba(0, 0, 0, 1));
+    height: 100vh;
+}
+h1{
+    text-align: center;
+    color: white;
+}   
+#result:has(> #output:empty){
+    display: none;
+}
+.box { 
+    border: 2px dashed #f4f5f6;
+    padding: 20px; text-align: center;
+    background: rgba(255, 255, 255, 0.175);
+    border-radius: 8px;
+}
+button { 
+    background: #898a8a5a; color: white;
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    margin-top: 10px;
+}
+pre {
+    background: #2c3e50; 
+    color: #ecc94b; 
+    padding: 15px; 
+    border-radius: 6px; 
+    overflow-x: auto; 
+    max-height: 300px; 
+}
