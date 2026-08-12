@@ -19,13 +19,23 @@
                 <option value="org/apache">
                 <option value="com/example">
                 <option value="src/main/resources">
+                <option value="data/">
+                <option value="assets/">
             </datalist>
             <button type="submit">Analyze</button>
         </form>
     </div>
-    <div id="result">
-        <h3>Result:</h3>
-        <pre id="output">dummy</pre>
+    <div id="result_manifest" class="output">
+        <h3>Manifest</h3>
+        <pre id="manifest_output"></pre>
+    </div>
+    <div id="result_config" class="output">
+        <h3>Config</h3>
+        <pre id="config_output"></pre>
+    </div>
+    <div id="result_files" class="output">
+        <h3>Files</h3>
+        <pre id="files_output"></pre>
     </div>
 </body>
 <script src="script/main.js"></script>

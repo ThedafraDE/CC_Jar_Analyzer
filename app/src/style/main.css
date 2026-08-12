@@ -7,7 +7,7 @@ h1{
     text-align: center;
     color: white;
 }   
-#result:has(> #output:empty){
+.output:has(pre:empty){
     display: none;
 }
 .box { 
@@ -24,11 +24,22 @@ button {
     cursor: pointer; 
     margin-top: 10px;
 }
-pre {
+.output {
     background: #2c3e50; 
+    border-radius: 6px; 
+    margin-top: 10px;
+}
+.output h3{
+    text-align: center;
+    color: white;
+    padding: 5px;
+    margin: 10px;
+    font-family: monospace;
+    border-bottom: 2px solid rgba(250, 250, 250, 0.438);
+}
+.output pre{
     color: #ecc94b; 
     padding: 15px; 
-    border-radius: 6px; 
     overflow-x: auto; 
     max-height: 300px; 
 }

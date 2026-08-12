@@ -3,8 +3,10 @@
 const Elements = {
     fileInput: document.querySelector('#file_input'),
     focusInput: document.querySelector('#focus_input'),
-    output: document.querySelector('#output'),
-    form: document.querySelector('#upload_form')
+    form: document.querySelector('#upload_form'),
+    files: document.querySelector('#files_output'),
+    config: document.querySelector('#config_output'),
+    manifest: document.querySelector('#manifest_output')
 }
 
 Elements.form.addEventListener('submit', async (e) => {
@@ -16,7 +18,9 @@ Elements.form.addEventListener('submit', async (e) => {
         formData.append('focus', focus.replace(".","/"));
 
     const res = await fetch('/analyze', { method: 'POST', body: formData });
-    const text = await res.text();
+    const data = await res.json();
     
-    Elements.output.innerText = text;
+    Elements.files.innerText = data.files;
+    Elements.config.innerText = data.config;
+    Elements.manifest.innerText = data.manifest;
 });

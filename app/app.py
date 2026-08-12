@@ -17,7 +17,7 @@ INDEX_FILE_PATH = "./src/index.html"
 #    # Liefert die echte HTML-Datei aus
 #    return FileResponse(INDEX_FILE_PATH)
 
-@app.post("/analyze", response_class=PlainTextResponse)
+@app.post("/analyze")
 async def analyze_jar(file: UploadFile, focus: str = Form(None)):
     if not file.filename:
         raise HTTPException(status_code=400, detail="No file uploaded or filename is missing!")
@@ -25,22 +25,35 @@ async def analyze_jar(file: UploadFile, focus: str = Form(None)):
         raise HTTPException(status_code=400, detail="File is not a .jar file!")
     print(f"File: {file.filename}")
     print(f"Focus: {focus}")
+
+    manifest_content = "No MANIFEST.MF found."
+    config_content = "No application.properties found."
+
     try:
         file_bytes = await file.read()
         zip_buffer = io.BytesIO(file_bytes)
         
         with zipfile.ZipFile(zip_buffer, 'r') as jar:
             all_files = jar.namelist()
-            
+
+            if "META-INF/MANIFEST.MF" in all_files:
+                with jar.open("META-INF/MANIFEST.MF") as f:
+                    manifest_content = f.read().decode("utf-8", errors="ignore")
+        
+            if "application.properties" in all_files:
+                with jar.open("application.properties") as f:
+                    config_content = f.read().decode("utf-8", errors="ignore")
+        
         filtered_paths = []
         for path in all_files:
             if not path.endswith('.class') and not path.endswith('/') and (not focus or path.startswith(focus)):
                 filtered_paths.append(path)
-                
-        if not filtered_paths:
-            return "Archive is devoid of non-class files."
             
-        return "\n".join(filtered_paths)
+        return {
+            "manifest": manifest_content.strip(),
+            "config": config_content.strip(),
+            "files": "\n".join(filtered_paths) if filtered_paths else "Archive is devoid of non-class files."
+        }
 
     except zipfile.BadZipFile:
         raise HTTPException(status_code=400, detail="Invalid/damaged JAR-Archive.")
