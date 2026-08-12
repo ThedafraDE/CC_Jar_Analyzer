@@ -3,7 +3,7 @@
 const Elements = {
     input: document.querySelector('#input'),
     output: document.querySelector('#output'),
-    form: document.querySelector('upload_form')
+    form: document.querySelector('#upload_form')
 }
 
 Elements.form.addEventListener('submit', async (e) => {
