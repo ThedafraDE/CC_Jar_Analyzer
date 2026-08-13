@@ -45,14 +45,19 @@ async def analyze_jar(file: UploadFile, focus: str = Form(None)):
                     config_content = f.read().decode("utf-8", errors="ignore")
         
         filtered_paths = []
+        filtered_class_paths = []
         for path in all_files:
-            if not path.endswith('.class') and not path.endswith('/') and (not focus or path.startswith(focus)):
-                filtered_paths.append(path)
+            if not path.endswith('/') and (not focus or path.startswith(focus)):
+                if path.endswith('.class'):
+                    filtered_class_paths.append(path)
+                else:
+                    filtered_paths.append(path)
             
         return {
             "manifest": manifest_content.strip(),
             "config": config_content.strip(),
-            "files": "\n".join(filtered_paths) if filtered_paths else "Archive is devoid of non-class files."
+            "files": "\n".join(filtered_paths) if filtered_paths else "Archive is devoid of non-class files.",
+            "classes": "\n".join(filtered_class_paths) if filtered_class_paths else "Archive is devoid of class files."
         }
 
     except zipfile.BadZipFile:

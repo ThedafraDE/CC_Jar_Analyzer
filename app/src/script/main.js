@@ -5,6 +5,7 @@ const Elements = {
     focusInput: document.querySelector('#focus_input'),
     form: document.querySelector('#upload_form'),
     files: document.querySelector('#files_output'),
+    classes: document.querySelector('#classes_output'),
     config: document.querySelector('#config_output'),
     manifest: document.querySelector('#manifest_output'),
     load: document.querySelector('#load')
@@ -20,13 +21,16 @@ Elements.form.addEventListener('submit', async (e) => {
 
     load.style.display = 'block';
     Elements.files.innerText = "";
+    Elements.classes.innerText = "";
     Elements.config.innerText = "";
     Elements.manifest.innerText = "";
 
     const res = await fetch('/analyze', { method: 'POST', body: formData });
     const data = await res.json();
+    
     load.style.display = 'none';
     Elements.files.innerText = data.files;
+    Elements.classes.innerText = data.classes;
     Elements.config.innerText = data.config;
     Elements.manifest.innerText = data.manifest;
 });
