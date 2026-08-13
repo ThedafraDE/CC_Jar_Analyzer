@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jar Analyzer</title>
     <link rel="stylesheet" href="style/main.css">
 </head>
 <body>
-    <h1>
-        Welcome. It looks like the service is available.
-    </h1>
     <div class="box">
         <form id="upload_form">
             <input type="file" id="file_input" accept=".jar" required><br>
@@ -25,6 +23,7 @@
             <button type="submit">Analyze</button>
         </form>
     </div>
+    <div id="load"></div>
     <div id="result_manifest" class="output">
         <h3>Manifest</h3>
         <pre id="manifest_output"></pre>

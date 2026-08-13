@@ -6,7 +6,8 @@ const Elements = {
     form: document.querySelector('#upload_form'),
     files: document.querySelector('#files_output'),
     config: document.querySelector('#config_output'),
-    manifest: document.querySelector('#manifest_output')
+    manifest: document.querySelector('#manifest_output'),
+    load: document.querySelector('#load')
 }
 
 Elements.form.addEventListener('submit', async (e) => {
@@ -17,9 +18,14 @@ Elements.form.addEventListener('submit', async (e) => {
     if(focus)
         formData.append('focus', focus.replace(".","/"));
 
+    load.style.display = 'block';
+    Elements.files.innerText = "";
+    Elements.config.innerText = "";
+    Elements.manifest.innerText = "";
+
     const res = await fetch('/analyze', { method: 'POST', body: formData });
     const data = await res.json();
-    
+    load.style.display = 'none';
     Elements.files.innerText = data.files;
     Elements.config.innerText = data.config;
     Elements.manifest.innerText = data.manifest;
