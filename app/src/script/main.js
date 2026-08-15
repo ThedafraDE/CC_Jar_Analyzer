@@ -27,10 +27,11 @@ Elements.form.addEventListener('submit', async (e) => {
 
     const res = await fetch('/analyze', { method: 'POST', body: formData });
     const data = await res.json();
-    
+    console.log(data)
+
     load.style.display = 'none';
-    Elements.files.innerText = data.files;
-    Elements.classes.innerText = data.classes;
+    Elements.files.innerText = data.focus_files_str;
+    Elements.classes.innerText = data.focus_classes_str;
     Elements.config.innerText = data.config;
     Elements.manifest.innerText = data.manifest;
 });
