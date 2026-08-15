@@ -55,8 +55,10 @@ async def analyze_jar(file: UploadFile, focus: str = Form(None)):
             cached_result["cache_hit"] = True
 
             #Focus specific results should not be cached since focus is not part of the hash
-            cached_result["focus_classes_str"] = filter_by_focus(focus, cached_result.get("classes", []))
-            cached_result["focus_files_str"] = filter_by_focus(focus, cached_result.get("files", []))
+            focused_files = filter_by_focus(focus, cached_result.get("files", []))
+            focused_classes = filter_by_focus(focus, cached_result.get("classes", []))
+            cached_result["focus_classes_str"] = focused_classes if focused_classes else "Archive is devoid of targeted class files."
+            cached_result["focus_files_str"] = focused_files if focused_files else "Archive is devoid of targeted non-class files."
             return cached_result
 
 
